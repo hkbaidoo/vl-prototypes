@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visible Language</title>
+<meta name="description" content="Visible Language homepage prototype, built from Figma frame “Landing_Option 1 — Revised (design fixes)”.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Arimo:wght@700&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1d1f; --ink-2:#0a0a0a; --body:#555; --byline:#545454; --meta:#666;
+  --label:#069; --red:#ea434d; --red-hover:#d3323c; --rule:#e8e8e8; --rule-2:#e5e5e5;
+  --tint:#f6f8f9; --dark:#121212;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --wrap:1068px; --header-h:108px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--label);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(var(--wrap),100% - 32px);margin-inline:auto}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;height:var(--header-h);display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:0 32px;border-bottom:1px solid transparent;transition:border-color .2s}
+.site-header.scrolled{border-bottom-color:var(--rule)}
+.brand{display:flex;align-items:center;gap:6.667px;padding:15px;flex:0 0 229px;width:229px}
+.brand .mark{width:36.667px;height:36.667px;transform:scaleX(-1)}
+.brand .word{width:81.667px;height:31.262px}
+.menu{display:flex;align-items:center;flex:0 0 776px;width:776px}
+.menu a{display:flex;align-items:center;gap:4px;padding:15px;font-size:14px;line-height:20px;color:#555;white-space:nowrap}
+.menu a.plain{font-size:16px;letter-spacing:.18px}
+.menu a:hover{color:var(--ink)}
+.menu img{width:16px;height:16px}
+.actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.actions .btn-ink{margin-left:4px}
+.actions .ghost{display:flex;align-items:center;gap:4px;height:41px;padding:6px 8px;border-radius:100px;font-size:16px;color:#555}
+.actions .ghost:hover{color:var(--ink)}
+.actions .ghost img{width:16px;height:16px}
+.actions .ghost img.user{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;font-weight:500;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
+.btn-ink{background:#141414;color:#fff;padding:12px 18px;font-size:14px;line-height:18px}
+.btn-ink:hover{background:var(--red)}
+.nav-toggle{display:none}
+
+/* ---------- Announcement bar ---------- */
+.bar{background:#e9f7ff;display:flex;align-items:center;justify-content:center;gap:16px;padding:16.5px 135px}
+.bar p{margin:0;width:656px;max-width:100%;font:700 16px/22px Arimo,var(--sans);color:#000;text-align:center}
+.bar p a:hover{text-decoration:underline}
+.bar button{width:22px;height:22px;flex:0 0 auto}
+.bar[hidden]{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:480px;overflow:hidden;background:#221f20;color:#fff}
+.hero .pattern{position:absolute;left:50%;top:50%;width:1512px;height:851px;transform:translate(-50%,-50%);object-fit:cover;opacity:.56;max-width:none}
+.hero .tint{position:absolute;left:0;top:-93px;width:102.5%;height:702px;background:#9a353a;opacity:.67}
+.hero .shade{position:absolute;left:-36px;top:-30px;width:105%;height:649px;background:linear-gradient(to bottom,#9a3439 2.85%,#000 86.06%);opacity:.59}
+.hero-inner{position:relative;padding:136px 0 0 114px}
+.hero h1{margin:0;max-width:838px;font-weight:500;font-size:44px;line-height:56px}
+.hero h1 em{font:italic 500 44px/56px var(--serif)}
+.hero .facts{margin:12px 0 0;padding:12px 0;font:400 16px/28px var(--serif);white-space:pre-wrap}
+.hero .cta{display:flex;align-items:center;gap:12px;margin-top:30px}
+.btn-white{background:#fff;color:#141414;padding:18px 24px;font-size:16px;line-height:20px}
+.btn-white:hover{background:var(--red);color:#fff}
+.btn-ghost{color:#fff;padding:12px 0;font-size:16px;line-height:20px}
+.btn-ghost img{width:16px;height:16px;transform:rotate(-90deg)}
+.btn-ghost:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Shared type ---------- */
+.label{margin:0;font-weight:500;font-size:12px;line-height:13px;color:var(--label);text-transform:uppercase;white-space:pre-wrap}
+.label .date{color:var(--meta)}
+.card-title{margin:0;font-weight:600;font-size:17px;line-height:22px;color:var(--ink)}
+.byline{margin:0;font-size:14px;line-height:16px;color:var(--byline)}
+a.card-title:hover,.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Lead stories ---------- */
+.lead{padding-top:80px}
+.lead-grid{display:grid;grid-template-columns:685px 1px 327px;column-gap:25px;align-items:start}
+.lead-grid .vrule{background:#e5e5e5;align-self:stretch}
+.main{display:flex;flex-direction:column;gap:22px}
+.latest img{width:100%;height:auto;aspect-ratio:685/407;border-radius:4px;background:var(--tint)}
+.latest .text{margin-top:22px;padding-bottom:24px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:22px}
+.latest .text > div{display:flex;flex-direction:column;gap:8px}
+.latest h2{margin:1px 0 0;font-weight:600;font-size:22px;line-height:28px}
+.latest .summary{margin:1px 0 0;font:400 16px/22px var(--serif);color:var(--body);max-width:669px}
+.read{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:17px;line-height:22px}
+.read img{width:8px;height:7.5px}
+.read:hover span{text-decoration:underline;text-underline-offset:3px}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;height:151px;border-radius:4px;overflow:hidden}
+.thumb{position:relative;flex:0 0 173px;height:151px;border-radius:4px;overflow:hidden}
+.thumb img{position:absolute;object-fit:cover;max-width:none}
+.row .text{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px 24px 28px;width:494px}
+.row .text > div{display:flex;flex-direction:column;gap:8px}
+.row .card-title{color:var(--ink-2)}
+
+/* Sidebar */
+.side{display:flex;flex-direction:column;gap:38px}
+.side-head{margin:0;padding:10px 0;border-top:1px solid #000;border-bottom:1px solid #000;font-weight:600;font-size:14px;line-height:20px}
+.dispatches{display:flex;flex-direction:column;gap:12px}
+.dispatch-list{display:flex;flex-direction:column;gap:25px}
+.dispatch{display:flex;flex-direction:column;gap:8px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.dispatch.feature{gap:18px}
+.dispatch .copy{display:flex;flex-direction:column;gap:8px}
+.dispatch .copy > div{display:flex;flex-direction:column;gap:8px}
+.venn{position:relative;width:100%;aspect-ratio:328/326;background:#000;overflow:hidden}
+.venn .pair{position:absolute;left:9.76%;top:25.77%;width:263px;height:159px}
+.venn .c{position:absolute;top:0;width:159px;height:159px;border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13.5px;line-height:17.5px;color:#fff}
+.venn .c.ai{left:0}.venn .c.ai span{width:65px}
+.venn .c.design{left:104px}.venn .c.design span{width:76px;text-align:right}
+.venn .lens{position:absolute;left:101.5px;top:18.7px;width:58.85px;height:119.7px}
+.venn .trust{position:absolute;left:109px;top:62.5px;font:italic 600 16px/26px var(--serif);color:#fff}
+
+/* Editorial carousel */
+.carousel{display:flex;flex-direction:column;gap:14px}
+.carousel-head{display:flex;align-items:center;justify-content:space-between}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:22px}
+.slide .art{position:relative;height:255px;background:var(--tint);border-radius:4px;overflow:hidden}
+.slide .art img{position:absolute;left:50%;top:28px;transform:translateX(-50%);height:199px;width:auto;max-width:none}
+.slide .art img.square{width:199px;height:199px;object-fit:cover}
+.slide .copy{display:flex;flex-direction:column;gap:12px}
+.slide .copy > div{display:flex;flex-direction:column;gap:8px}
+/* The Figma frame shows no carousel controls: slides advance on their own (paused on hover/focus) and swipe on touch.
+   The dot/arrow controls stay in the DOM for keyboard and screen-reader users only. */
+.carousel-nav{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.carousel-nav:focus-within{position:static;width:auto;height:auto;clip:auto;display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;align-items:center;gap:6px}
+.dots button{width:6px;height:6px;border-radius:3px;background:#c7c7c7;transition:width .2s,background-color .2s}
+.dots button[aria-current="true"]{width:18px;background:#141414}
+.arrows{display:flex;gap:8px}
+.arrows button{width:32px;height:32px;border-radius:16px;border:1px solid #141414;display:flex;align-items:center;justify-content:center}
+.arrows button:disabled{border-color:#ccc;opacity:.5;cursor:default}
+.arrows img{width:16px;height:16px}
+.arrows .prev img{transform:rotate(90deg)}
+.arrows .next img{transform:rotate(-90deg)}
+
+/* Announcement stack */
+.hrule{height:1px;background:#000;margin-top:44px}
+.stack{padding:44px 0 32px;display:flex;flex-direction:column;gap:24px}
+.notice{position:sticky;top:calc(var(--header-h) + 24px);height:371px;border-radius:12px;overflow:hidden;color:#fff;background:linear-gradient(to bottom,#221f20,#887c80)}
+.notice + .notice{top:calc(var(--header-h) + 24px + 132px);box-shadow:0 -12px 32px rgba(0,0,0,.35)}
+/* The first card's bottom margin lines its sticky limit up with the second card's,
+   so both leave the screen together and the 132px peek stays visible. */
+.notice:first-child{margin-bottom:132px}
+.notice:first-child + .notice{margin-top:-132px}
+.notice .pat{position:absolute;left:50%;top:50%;width:1084px;height:610px;transform:translate(-50%,-50%);object-fit:cover;opacity:.56;mix-blend-mode:multiply;max-width:none}
+.notice .grad{position:absolute;left:-93px;top:-11px;width:1263px;height:393px;opacity:.59;background:linear-gradient(167.9deg,#121212 18.71%,#262525 100.84%)}
+.notice .inner{position:relative;padding:52px 0 0 100px;display:flex;flex-direction:column;gap:11.4px;max-width:881px}
+.notice .eyebrow{margin:0;font-weight:500;font-size:12px;line-height:13px;color:var(--red)}
+.notice h3{margin:0;font-weight:600;font-size:28px;line-height:36px}
+.notice p.body{margin:0;max-width:687px;font:400 16px/28px var(--serif)}
+.notice .cta{position:absolute;left:100px;top:223px;display:flex;align-items:center;gap:12px}
+.btn-white-sm{background:#fff;color:#1d1817;padding:16px 20px;font-size:14px;line-height:18px}
+.btn-white-sm:hover{background:var(--red);color:#fff}
+
+/* ---------- Article tabs ---------- */
+.articles{padding:72px 0 111px}
+.tablist{display:flex;border-bottom:1px solid #111;overflow-x:auto;scrollbar-width:none}
+.tablist::-webkit-scrollbar{display:none}
+.tab{padding:0 24px 14px;font-weight:500;font-size:16px;line-height:20px;color:#444;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:first-child{padding-left:0}
+.tab[aria-selected="true"]{color:#111;border-bottom-color:var(--red)}
+.tab:hover{color:#111}
+.panel{margin-top:33px;display:grid;grid-template-columns:367px 340px 289px;grid-auto-rows:minmax(137px,auto);column-gap:32px;row-gap:33px}
+.panel[hidden]{display:none}
+.acard{display:flex;flex-direction:column;gap:10px;padding-right:0}
+.acard:not(:nth-child(3n)){border-right:1px solid var(--rule-2);padding-right:24px}
+.acard .card-title{color:#1a1a1a}
+.acard .metric{margin:2px 0 0;font-weight:500;font-size:14px;line-height:18px;color:#0048d9}
+
+/* ---------- Explore archives ---------- */
+.archives{background:var(--tint);padding:64px 0 68px;overflow:hidden}
+.archives .head{display:flex;align-items:center;justify-content:space-between;height:65px;padding-top:12px}
+.archives h2{margin:0;font-weight:600;font-size:36px;line-height:44px}
+.text-link{display:inline-flex;align-items:center;font:400 17px/1 Inter,var(--sans);color:#121212}
+.text-link img{width:16px;height:16px;transform:rotate(-90deg)}
+.text-link:hover span{text-decoration:underline;text-underline-offset:3px}
+.covers{display:flex;gap:24.37px;margin-top:32px;margin-left:-13px;margin-right:calc((100% - 100vw)/2);padding-right:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:0}
+.covers::-webkit-scrollbar{display:none}
+.issue{flex:0 0 326.37px;scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;padding:13.17px 13.17px 19.75px}
+.issue img{width:100%;height:395px;object-fit:cover;border-radius:4px}
+.issue .cap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.issue .cap div{display:flex;flex-direction:column;gap:2.2px;white-space:nowrap}
+.issue .name{margin:0;font-weight:600;font-size:22px;line-height:28px;color:#201613}
+.issue .when{margin:0;font-weight:500;font-size:14px;line-height:18px;color:var(--meta)}
+.btn-outline{border:1px solid #555;color:#555;padding:12px 22px;font-size:14px;line-height:18px}
+.btn-outline:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pager{display:flex;justify-content:center;margin-top:36px}
+.pager .pill{display:flex;align-items:center;gap:4px;padding:23px 24px;border-radius:28px;background:rgba(233,233,235,.54)}
+.pager button{width:8px;height:8px;border-radius:4px;background:#c4c4c4;transition:width .2s,background-color .2s}
+.pager button[aria-current="true"]{width:16px;background:#141414}
+
+/* ---------- Subscribe + footer ---------- */
+.subscribe{background:var(--dark);color:#fff;padding:96px 16px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.subscribe h2{margin:0;max-width:490px;text-align:center;font-weight:600;font-size:32px;line-height:40px}
+.subscribe form{display:flex;gap:12px}
+.subscribe input{width:380px;height:52px;border-radius:999px;border:1px solid #d6d2cf;padding:0 20px;font:400 16px/20px var(--sans);color:#121212}
+.subscribe input::placeholder{color:#9a9592}
+.btn-red{background:var(--red);color:#fff;height:52px;padding:0 24px;font-size:16px;line-height:20px}
+.btn-red:hover{background:var(--red-hover)}
+.subscribe .note{margin:-12px 0 0;font-size:14px;color:#b4b4b4;min-height:18px}
+.footer{background:var(--dark);border-top:1px solid #2d2d2d;padding:48px 114px 32px;color:#f5f5f5}
+.footer .cols{display:flex;gap:161px;max-width:1212px}
+.footer .brandcol{flex:0 0 446px;display:flex;flex-direction:column;gap:14px}
+.footer .logo{display:flex;align-items:center;gap:8px}
+.footer .logo .mark{width:44px;height:44px;transform:scaleX(-1)}
+.footer .logo .word{width:98px;height:37.5px}
+.footer .tag{margin:0;max-width:373px;font-weight:600;font-size:16px;line-height:20px}
+.footer .pub{margin:8px 0 0;max-width:373px;font-size:12px;line-height:16px}
+.footer nav{flex:1 1 auto;display:flex;gap:72px}
+.footer nav div{flex:1 1 0;display:flex;flex-direction:column;gap:10px;font-weight:500;white-space:nowrap}
+.footer nav h3{margin:0;font-weight:500;font-size:16px;line-height:20px;color:#fff}
+.footer nav a{font-size:14px;line-height:18px;color:#b4b4b4}
+.footer nav a:hover{color:#fff}
+.footer .divider{height:1px;background:#242424;margin:32px 0;max-width:1212px}
+.footer .bottom{display:flex;align-items:center;justify-content:space-between;max-width:1212px;font-size:12px;line-height:16px;color:#bbb}
+.footer .bottom a:hover{color:#fff}
+.social{display:flex;align-items:center;gap:16.86px}
+.social img{height:13px;width:auto}
+.social .li{display:flex;align-items:center;justify-content:center;width:12.9px;height:12.9px;border-radius:.7px;background:#bbb;color:#121212;font:700 10.6px/1 Arimo,sans-serif}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .menu a.plain{display:none}
+  .lead-grid{grid-template-columns:minmax(0,1fr) 1px 300px}
+  .row .text{width:auto;flex:1 1 auto}
+  .panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-inner{padding-left:max(16px,calc((100% - var(--wrap))/2))}
+}
+@media (max-width:900px){
+  :root{--header-h:72px}
+  .site-header{padding:0 8px 0 0}
+  .menu,.actions .ghost{display:none}
+  .lead-grid{grid-template-columns:minmax(0,1fr)}
+  .side{min-width:0}
+  .lead-grid .vrule{display:none}
+  .side{margin-top:48px}
+  .notice,.notice + .notice{position:relative;top:auto;height:auto;padding-bottom:40px;margin:0 !important}
+  .notice .inner{padding:40px 28px 0}
+  .stack-end{display:none}
+  .panel{grid-template-columns:1fr}
+  .acard,.acard:not(:nth-child(3n)){border-right:0;padding-right:0;padding-bottom:24px;border-bottom:1px solid var(--rule-2)}
+  .footer{padding:48px 16px 32px}
+  .footer .cols{flex-direction:column;gap:40px}
+  .footer .brandcol{flex-basis:auto}
+  .footer .bottom{flex-direction:column;align-items:flex-start;gap:16px}
+  .bar{padding:12px 16px}
+}
+@media (max-width:600px){
+  .hero{height:auto;padding-bottom:56px}
+  .hero-inner{padding:72px 16px 0}
+  .hero h1,.hero h1 em{font-size:32px;line-height:40px}
+  .row{height:auto}
+  .thumb{flex-basis:110px;height:auto;min-height:120px}
+  .thumb img{left:8px !important;top:8px !important;width:calc(100% - 16px) !important;height:calc(100% - 16px) !important;object-fit:contain}
+  .row .text{padding:12px 0 12px 16px}
+  .subscribe form{flex-direction:column;width:100%;max-width:380px}
+  .footer nav{flex-wrap:wrap;gap:32px 24px}
+  .footer nav div{flex:1 1 140px}
+  .subscribe input{width:100%}
+  .archives h2{font-size:28px;line-height:36px}
+  .issue{flex-basis:260px}
+  .issue img{height:315px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="Visible Language home">
+    <img class="mark" src="assets/vl-logo.png" alt="">
+    <img class="word" src="assets/wordmark-dark.svg" alt="Visible Language">
+  </a>
+  <nav class="menu" aria-label="Main">
+    <a href="https://journals.uc.edu/index.php/vl/issue/archive">Explore Issues <img src="assets/chevron-down.svg" alt=""></a>
+    <a href="https://journals.uc.edu/index.php/vl/about">About <img src="assets/chevron-down.svg" alt=""></a>
+    <a href="https://journals.uc.edu/index.php/vl/about/submissions">Publish <img src="assets/chevron-down.svg" alt=""></a>
+    <a class="plain" href="https://journals.uc.edu/index.php/vl/about/submissions">Guide for authors</a>
+  </nav>
+  <div class="actions">
+    <a class="ghost" href="https://journals.uc.edu/index.php/vl/search/search"><img src="assets/search.svg" alt="">Search</a>
+    <a class="ghost" href="https://journals.uc.edu/index.php/vl/login"><img class="user" src="assets/user.svg" alt="">Login</a>
+    <a class="btn btn-ink" href="https://journals.uc.edu/index.php/vl/about/submissions">Submit your article</a>
+  </div>
+</header>
+
+<div class="bar" id="bar" role="region" aria-label="Announcement">
+  <p><a href="https://journals.uc.edu/index.php/vl/announcement">Announcements: Call for Papers: Special Issue, Early 2027</a></p>
+  <button type="button" aria-label="Dismiss announcement" id="bar-close"><img src="assets/close.svg" alt=""></button>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="pattern" src="assets/eye-pattern.png" alt="">
+  <div class="tint"></div>
+  <div class="shade"></div>
+  <div class="hero-inner">
+    <h1 id="hero-title">The journal of <em>research</em> in interface, experience, and communication design</h1>
+    <p class="facts">Published continuously since 1967  ·  Diamond open access  ·  Scopus-indexed</p>
+    <div class="cta">
+      <a class="btn btn-white" href="https://journals.uc.edu/index.php/vl/issue/view/635">Read Latest Issue</a>
+      <a class="btn btn-ghost" href="https://journals.uc.edu/index.php/vl/about"><span>About Journal</span><img src="assets/chevron-white.svg" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<section class="lead">
+  <div class="wrap">
+    <div class="lead-grid">
+      <div class="main">
+        <article class="latest">
+          <a href="https://journals.uc.edu/index.php/vl/issue/view/635"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3"></a>
+          <div class="text">
+            <div>
+              <p class="label">LATEST ISSUE  •  <span class="date">NOV 16, 2026</span></p>
+              <h2>Vol. 60 No. 3 (2026): November 2026</h2>
+              <p class="summary">This issue opens with the final installment of a three-part editorial series on generative AI and scholarship. It features studies on glaucoma medication packaging and Thai typeface legibility, alongside conversations on teaching design research and trust in AI.</p>
+            </div>
+            <a class="read" href="https://journals.uc.edu/index.php/vl/issue/view/635"><span>Read</span><img src="assets/chevron-read.svg" alt=""></a>
+          </div>
+        </article>
+
+        <div class="rows">
+          <a class="row card-link" href="https://journals.uc.edu/index.php/vl/article/view/9112">
+            <div class="thumb" style="background:#f6f8f9"><img src="assets/thumb-editorial.png" alt="" style="left:29px;top:17px;width:116px;height:116px"></div>
+            <div class="text"><div><p class="label">EDITORIAL  •  <span class="date">NOV 16, 2026</span></p><p class="card-title">The Long View of LLM Use in Scholarship</p></div><p class="byline">Matthew Peterson • pp iv–xxxiii</p></div>
+          </a>
+          <a class="row card-link" href="https://journals.uc.edu/index.php/vl/article/view/8915">
+            <div class="thumb" style="background:#dcddde"><img src="assets/thumb-glaucoma.png" alt="" style="left:6px;top:7px;width:161px;height:138px"></div>
+            <div class="text"><div><p class="label">RESEARCH ARTICLE  •  <span class="date">NOV 16, 2026</span></p><p class="card-title">Redesigning Glaucoma Medication Packaging: Effects on Product Identification and Perceived Readability</p></div><p class="byline">Sofie Beier, Koen Rummens, Miriam Kolko • pp 240–254</p></div>
+          </a>
+          <a class="row card-link" href="https://journals.uc.edu/index.php/vl/article/view/8972">
+            <div class="thumb" style="background:#eceef0"><img src="assets/thumb-thai.png" alt="" style="left:7px;top:10px;width:160px;height:90px"></div>
+            <div class="text" style="justify-content:flex-start"><div><p class="label">RESEARCH ARTICLE  •  <span class="date">NOV 16, 2026</span></p><p class="card-title">Age-Related Differences in Thai Typeface Legibility: The Influence of Looped Letters</p></div><p class="byline">Héctor Mangas, Peter Biľak, Roberto Arista, Sofie Beier • pp 255–277</p></div>
+          </a>
+          <a class="row card-link" href="https://journals.uc.edu/index.php/vl/article/view/9113">
+            <div class="thumb" style="background:#f6f5f3"><img src="assets/thumb-reflections.png" alt="" style="left:-12px;top:12px;width:192px;height:124px"></div>
+            <div class="text" style="justify-content:flex-start"><div><p class="label">INVITED ARTICLE  •  <span class="date">NOV 16, 2026</span></p><p class="card-title">Reflections on “Reflections on Teaching Research”: Continuing the Conversation</p></div><p class="byline">Sharon Helmer Poggenpohl, … Deborah Littlejohn • pp 278–318</p></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="vrule" aria-hidden="true"></div>
+
+      <aside class="side" aria-label="More from the journal">
+        <section class="dispatches" aria-labelledby="dispatch-head">
+          <h2 class="side-head" id="dispatch-head">Dispatches from Industry</h2>
+          <div class="dispatch-list">
+            <a class="dispatch feature card-link" href="https://journals.uc.edu/index.php/vl/article/view/9114">
+              <div class="venn" aria-hidden="true">
+                <div class="pair">
+                  <div class="c ai"><span>AI</span></div>
+                  <div class="c design"><span>Design</span></div>
+                  <img class="lens" src="assets/venn-intersect.svg" alt="">
+                  <span class="trust">Trust</span>
+                </div>
+              </div>
+              <div class="copy"><div><p class="label">DISPATCHES  •  <span class="date">NOV 16, 2026</span></p><p class="card-title">A Space of If: A Conversation on Trust, AI, and Design</p></div><p class="byline">Sarah Gold, Helen Armstrong  •  pp 319–328</p></div>
+            </a>
+            <a class="dispatch card-link" href="https://journals.uc.edu/index.php/vl/issue/archive">
+              <div class="copy"><div><p class="label">DISPATCHES  •  AUG 15, 2025</p><p class="card-title">The Human Touch(point): Recommendations for Thoughtful AI Feature Design</p></div><p class="byline">Sierra Shell</p></div>
+            </a>
+            <a class="dispatch card-link" href="https://journals.uc.edu/index.php/vl/issue/archive">
+              <div class="copy"><div><p class="label">DISPATCHES  •  AUG 15, 2025</p><p class="card-title">A Seat at the Table: Designing for AI with Strategy, Vision, and Collaboration</p></div><p class="byline">Syashi Gupta</p></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="carousel" aria-roledescription="carousel" aria-label="Previous editorials">
+          <div class="track" id="ed-track" tabindex="0" aria-live="polite">
+            <a class="slide card-link" href="https://journals.uc.edu/index.php/vl/article/view/8970" aria-roledescription="slide" aria-label="1 of 4">
+              <div class="art"><img class="square" src="assets/editorial-donut.png" alt=""></div>
+              <div class="copy"><div><p class="label">PREVIOUS EDITORIAL  •  <span class="date">JULY 16, 2026</span></p><p class="card-title">The Chocolate and Oyster Flavored Donut Hole of Unoriginality</p></div><p class="byline">Matthew Peterson  •  Vol. 60 No. 2</p></div>
+            </a>
+            <a class="slide card-link" href="https://journals.uc.edu/index.php/vl/article/view/8922" aria-roledescription="slide" aria-label="2 of 4">
+              <div class="art"><img src="assets/cover-60-1.jpg" alt=""></div>
+              <div class="copy"><div><p class="label">PREVIOUS EDITORIAL  •  <span class="date">APRIL 16, 2026</span></p><p class="card-title">The Editors Introduce the April 2026 Issue</p></div><p class="byline">Jeanne-Louise Moys, Mike Zender, Matthew Peterson  •  Vol. 60 No. 1</p></div>
+            </a>
+            <a class="slide card-link" href="https://journals.uc.edu/index.php/vl/article/view/8931" aria-roledescription="slide" aria-label="3 of 4">
+              <div class="art"><img src="assets/cover-59-yearbook.jpg" alt=""></div>
+              <div class="copy"><div><p class="label">PREVIOUS EDITORIAL  •  <span class="date">VOLUME 59 YEARBOOK</span></p><p class="card-title">Recent Trends in Academic Publishing: Open Access, Predatory Publishers, Plagiarism, Citation Format, and Service to the Discipline</p></div><p class="byline">Matthew Peterson  •  Vol. 59 (2025)</p></div>
+            </a>
+            <a class="slide card-link" href="https://journals.uc.edu/index.php/vl/article/view/8928" aria-roledescription="slide" aria-label="4 of 4">
+              <div class="art"><img src="assets/cover-59-3.jpg" alt=""></div>
+              <div class="copy"><div><p class="label">PREVIOUS EDITORIAL  •  <span class="date">DECEMBER 2025</span></p><p class="card-title">Word | Image | Space | Materiality | Experience</p></div><p class="byline">Jeanne-Louise Moys  •  Vol. 59 No. 3</p></div>
+            </a>
+          </div>
+          <div class="carousel-nav">
+            <div class="dots" id="ed-dots" role="group" aria-label="Choose editorial"></div>
+            <div class="arrows">
+              <button type="button" class="prev" id="ed-prev" aria-label="Previous editorial"><img src="assets/chevron-dark.svg" alt=""></button>
+              <button type="button" class="next" id="ed-next" aria-label="Next editorial"><img src="assets/chevron-dark.svg" alt=""></button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="hrule" aria-hidden="true"></div>
+
+    <div class="stack" aria-label="Announcements">
+      <article class="notice">
+        <img class="pat" src="assets/eye-pattern.png" alt="">
+        <div class="grad"></div>
+        <div class="inner">
+          <p class="eyebrow">ANNOUNCEMENT</p>
+          <h3>Special print edition: Yearbook 2026</h3>
+          <p class="body">Our special print edition, Yearbook 2026, is now available to buy. Two of its articles are free to read online.</p>
+          <div class="cta">
+            <a class="btn btn-white-sm" href="https://journals.uc.edu/index.php/vl/announcement">Order the Yearbook</a>
+            <a class="btn btn-ghost" href="https://journals.uc.edu/index.php/vl/issue/view/633"><span>Read the free articles</span><img src="assets/chevron-white.svg" alt=""></a>
+          </div>
+        </div>
+      </article>
+      <article class="notice">
+        <img class="pat" src="assets/eye-pattern.png" alt="">
+        <div class="grad"></div>
+        <div class="inner">
+          <p class="eyebrow">ANNOUNCEMENT</p>
+          <h3>Call for Papers: Volume 61.3 and Volume 62</h3>
+          <p class="body">Visible Language accepts submissions throughout the year for Volume 61 Issue 3 (2027) and Volume 62 (2028). To publish in 2027, submit before 1 April 2027.</p>
+          <div class="cta">
+            <a class="btn btn-white-sm" href="https://journals.uc.edu/index.php/vl/about/submissions">Make a Submission</a>
+            <a class="btn btn-ghost" href="https://journals.uc.edu/index.php/vl/announcement"><span>View all calls</span><img src="assets/chevron-white.svg" alt=""></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="articles" aria-label="Articles">
+  <div class="wrap">
+    <div class="tablist" role="tablist" aria-label="Article lists">
+      <button class="tab" role="tab" id="t-past" aria-controls="p-past" aria-selected="true">Past articles</button>
+      <button class="tab" role="tab" id="t-cited" aria-controls="p-cited" aria-selected="false" tabindex="-1">Top cited</button>
+      <button class="tab" role="tab" id="t-down" aria-controls="p-down" aria-selected="false" tabindex="-1">Most downloaded</button>
+      <button class="tab" role="tab" id="t-pop" aria-controls="p-pop" aria-selected="false" tabindex="-1">Most popular</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-past" aria-labelledby="t-past"></div>
+    <div class="panel" role="tabpanel" id="p-cited" aria-labelledby="t-cited" hidden></div>
+    <div class="panel" role="tabpanel" id="p-down" aria-labelledby="t-down" hidden></div>
+    <div class="panel" role="tabpanel" id="p-pop" aria-labelledby="t-pop" hidden></div>
+  </div>
+</section>
+
+<section class="archives" aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="arch-title">Explore Archives</h2>
+      <a class="text-link" href="https://journals.uc.edu/index.php/vl/issue/archive"><span>View all</span><img src="assets/chevron-dark.svg" alt=""></a>
+    </div>
+    <div class="covers" id="covers">
+      <div class="issue"><img src="assets/cover-60-2.png" alt="Cover of Vol. 60 No. 2"><div class="cap"><div><p class="name">Issue 60.2</p><p class="when">July 2026</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/634" aria-label="Read Issue 60.2">Read</a></div></div>
+      <div class="issue"><img src="assets/cover-60-1.jpg" alt="Cover of Vol. 60 No. 1"><div class="cap"><div><p class="name">Issue 60.1</p><p class="when">April 2026</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/632" aria-label="Read Issue 60.1">Read</a></div></div>
+      <div class="issue"><img src="assets/cover-59-yearbook.jpg" alt="Cover of the Volume 59 Yearbook"><div class="cap"><div><p class="name">Vol. 59 Yearbook</p><p class="when">2025</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/633" aria-label="Read the Volume 59 Yearbook">Read</a></div></div>
+      <div class="issue"><img src="assets/cover-59-3.jpg" alt="Cover of Vol. 59 No. 3"><div class="cap"><div><p class="name">Issue 59.3</p><p class="when">December 2025</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/626" aria-label="Read Issue 59.3">Read</a></div></div>
+    </div>
+    <div class="pager"><div class="pill" id="cover-dots" role="group" aria-label="Scroll archives"></div></div>
+  </div>
+</section>
+</main>
+
+<section class="subscribe" aria-labelledby="sub-title">
+  <h2 id="sub-title">Subscribe for new issues, calls for papers and special issues.</h2>
+  <form id="sub-form" novalidate>
+    <label class="sr-only" for="email">Email address</label>
+    <input id="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+    <button class="btn btn-red" type="submit">Subscribe</button>
+  </form>
+  <p class="note" id="sub-note" aria-live="polite"></p>
+</section>
+
+<footer class="footer">
+  <div class="cols">
+    <div class="brandcol">
+      <div class="logo"><img class="mark" src="assets/vl-logo.png" alt=""><img class="word" src="assets/wordmark-light.svg" alt="Visible Language"></div>
+      <div>
+        <p class="tag">The journal of research in interface, experience, and communication design.</p>
+        <p class="pub">Published by the Visible Language Consortium: University of Leeds, University of Cincinnati, and North Carolina State University.</p>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <div><h3>Journal</h3><a href="https://journals.uc.edu/index.php/vl/issue/current">Current Issue</a><a href="https://journals.uc.edu/index.php/vl/issue/archive">Archives</a><a href="https://journals.uc.edu/index.php/vl/announcement">Announcements</a><a href="https://journals.uc.edu/index.php/vl/announcement">Yearbook 2026</a></div>
+      <div><h3>About</h3><a href="https://journals.uc.edu/index.php/vl/about">About the Journal</a><a href="https://journals.uc.edu/index.php/vl/editorial-board">Board</a><a href="https://journals.uc.edu/index.php/vl/about/contact">Contact</a></div>
+      <div><h3>Authors</h3><a href="https://journals.uc.edu/index.php/vl/about/submissions">Submission</a><a href="https://journals.uc.edu/index.php/vl/about/submissions">Guide for authors</a><a href="https://journals.uc.edu/index.php/vl/about">Publication Ethics</a><a href="https://journals.uc.edu/index.php/vl/about">Peer-review Process</a></div>
+    </nav>
+  </div>
+  <div class="divider"></div>
+  <div class="bottom">
+    <span>© 2026 Visible Language Consortium · ISSN 0022-2224 · Diamond open access</span>
+    <span><a href="https://journals.uc.edu/index.php/vl/about">Copyright and access</a> · <a href="https://journals.uc.edu/index.php/vl/about/privacy">Privacy Statement</a></span>
+    <span class="social">
+      <a href="#" aria-label="Facebook"><img src="assets/facebook.svg" alt=""></a>
+      <a href="#" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
+      <a href="#" aria-label="LinkedIn" class="li">in</a>
+      <a href="#" aria-label="TikTok"><img src="assets/tiktok.svg" alt=""></a>
+      <a href="#" aria-label="YouTube"><img src="assets/youtube.svg" alt=""></a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const A = id => 'https://journals.uc.edu/index.php/vl/article/view/' + id;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Header border once scrolled */
+  const header = document.querySelector('.site-header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 4), {passive:true});
+
+  /* Dismissable announcement bar */
+  const bar = document.getElementById('bar');
+  try { if (sessionStorage.getItem('vl-bar') === 'closed') bar.hidden = true; } catch (e) {}
+  document.getElementById('bar-close').addEventListener('click', () => {
+    bar.hidden = true;
+    try { sessionStorage.setItem('vl-bar', 'closed'); } catch (e) {}
+  });
+
+  /* Article tabs data */
+  const lists = {
+    'p-past': [
+      ['INVITED ARTICLE', 'JULY 16, 2026', 'The Concept of a Large Language Model: Misconceptions About and Beneficial Conceptualizations of LLM Technology', 'Matthew Peterson, Colleen Patton, Michael Green, Brayan Díaz', 8971],
+      ['RESEARCH ARTICLE', 'JULY 16, 2026', 'Graphic Neutralization and Gender Stereotypes in Early Childhood: How Visual Variables Shape Children’s Interpretations', 'Laura Sisti, Luciano Perondi', 8897],
+      ['RESEARCH ARTICLE', 'JULY 16, 2026', 'Illustrated Letterforms: A Taxonomy of Graphemic Construction', 'Hugo Maciel', 8920],
+      ['RESEARCH ARTICLE', 'APRIL 16, 2026', 'Automation and Artificial Intelligence in the Type Design Process: Insights from an Industry Survey', 'Alice Savoie, … Sebastian Baez Lugo', 8868],
+      ['RESEARCH ARTICLE', 'APRIL 16, 2026', 'Evaluating Interactive Highlighting Techniques in Digital Reading: An Empirical Study of Hover-Based Line, Sentence, and Paragraph Highlighting', 'Szabolcs Vatány, … Ann Bessemans', 8818],
+      ['RESEARCH ARTICLE', 'APRIL 16, 2026', 'The Terminological Development of Graphic Design: Between Office Art and Social Purpose', 'David Preston', 8866],
+    ],
+    'p-cited': [
+      ['RESEARCH ARTICLE', 'OCTOBER 1972', 'One Second of Reading', 'Philip B. Gough', 5129, '415 citations'],
+      ['RESEARCH ARTICLE', 'JULY 1981', 'Disorders of Reading and Their Implications for Models of Normal Reading', 'Max Coltheart', 5322, '399 citations'],
+      ['RESEARCH ARTICLE', 'APRIL 1984', 'Computer Mediated Communication as a Force in Language Change', 'Naomi S. Baron', 5381, '264 citations'],
+      ['RESEARCH ARTICLE', 'APRIL 2012', 'Models of Design: Envisioning a Future Design Education', 'Ken Friedman', 5859, '163 citations'],
+      ['RESEARCH ARTICLE', 'JANUARY 1980', 'Figure/Ground, Brightness Contrast, and Reading Disabilities', 'Olive Meares', 5287, '135 citations'],
+      ['RESEARCH ARTICLE', 'APRIL 1970', 'Psycholinguistic Universals in the Reading Process', 'Kenneth S. Goodman', 5067, '126 citations'],
+    ],
+    'p-down': [
+      ['RESEARCH ARTICLE', 'JULY 1984', 'Japanese Braille', 'J. Marshall Unger', 5389, '3,069 downloads'],
+      ['RESEARCH ARTICLE', '2019', 'Dynamic Visual Identities: From a Survey of the State-of-the-Art to a Model of Features and Mechanisms', 'Tiago Martins, … Penousal Machado', 4649, '2,513 downloads'],
+      ['RESEARCH ARTICLE', 'AUGUST 2005', 'Optimal Line Length in Reading — A Literature Review', 'Anuj A. Nanavati, Randolph G. Bias', 5765, '2,298 downloads'],
+      ['RESEARCH ARTICLE', 'JULY 1971', 'Letter Names of the Latin Alphabet', 'Arthur E. Gordon', 5106, '2,035 downloads'],
+      ['RESEARCH ARTICLE', 'APRIL 1980', 'A Syllable Frequency Count', 'Edward Fry, … Barry Loigman', 5293, '1,915 downloads'],
+      ['RESEARCH ARTICLE', 'NOVEMBER 2004', 'Thinking on Paper: Hindu-Arabic Numerals in European Typography', 'Liz C. Throop', 5759, '1,857 downloads'],
+    ],
+    'p-pop': [
+      ['RESEARCH ARTICLE', 'AUGUST 2005', 'Optimal Line Length in Reading — A Literature Review', 'Anuj A. Nanavati, Randolph G. Bias', 5765, '6,699 views'],
+      ['RESEARCH ARTICLE', 'AUGUST 2022', 'Graphic Design in Public Health Research: A Multiyear Pictorial Health Warning Label Initiative and Recommendation for Sustained Interdisciplinary Collaboration', 'Michael Schmidt, … Wasim Maziak', 6061, '3,747 views'],
+      ['RESEARCH ARTICLE', 'SEPTEMBER 2021', 'Teotihuacan Writing: Where Are We Now?', 'Christophe Helmke, Jesper Nielsen', 4607, '3,706 views'],
+      ['RESEARCH ARTICLE', '2019', 'Dynamic Visual Identities: From a Survey of the State-of-the-Art to a Model of Features and Mechanisms', 'Tiago Martins, … Penousal Machado', 4649, '2,932 views'],
+      ['RESEARCH ARTICLE', 'AUGUST 1998', 'The Effects of Line Length and Method of Movement on Patterns of Reading from Screen', 'Mary C. Dyson, Gary J. Kipping', 5671, '2,833 views'],
+      ['RESEARCH ARTICLE', 'DECEMBER 2025', 'Beyond (Type)Face Value: A Systematic Literature Review Examining Design Factors Influencing the Legibility and Readability of Typography', 'Brian Ho Sang, Diana Petrarca', 8855, '2,686 views'],
+    ],
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  for (const [id, rows] of Object.entries(lists)) {
+    document.getElementById(id).innerHTML = rows.map(([type, date, title, by, art, metric]) =>
+      `<a class="acard card-link" href="${A(art)}"><p class="label">${type}  •  <span class="date">${date}</span></p>` +
+      `<p class="card-title">${esc(title)}</p><p class="byline">${esc(by)}</p>` +
+      (metric ? `<p class="metric">${metric}</p>` : '') + `</a>`).join('');
+  }
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const select = tab => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); select(n);
+    });
+  });
+
+  /* Generic scroll-snap carousel with dots */
+  function carousel(track, dotsEl, items, opts = {}) {
+    const step = () => items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+    const pages = () => opts.pages ? opts.pages() : items.length;
+    let dots = [];
+    const build = () => {
+      const n = pages();
+      if (dots.length === n) return;
+      dotsEl.innerHTML = '';
+      dots = Array.from({length:n}, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', (opts.name || 'Slide') + ' ' + (i + 1) + ' of ' + n);
+        b.addEventListener('click', () => go(i));
+        dotsEl.appendChild(b);
+        return b;
+      });
+    };
+    const index = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (opts.pages && max > 0) return Math.round(track.scrollLeft / max * (pages() - 1));
+      return Math.round(track.scrollLeft / step());
+    };
+    const go = i => {
+      const max = track.scrollWidth - track.clientWidth;
+      const left = opts.pages ? max * i / Math.max(1, pages() - 1) : step() * i;
+      track.scrollTo({left, behavior: reduce ? 'auto' : 'smooth'});
+    };
+    const sync = () => {
+      const i = index();
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+      opts.onChange && opts.onChange(i, pages());
+    };
+    build(); sync();
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), {passive:true});
+    addEventListener('resize', () => { build(); sync(); });
+    return {go, index, pages};
+  }
+
+  /* Previous editorials */
+  const edTrack = document.getElementById('ed-track');
+  const prev = document.getElementById('ed-prev'), next = document.getElementById('ed-next');
+  const ed = carousel(edTrack, document.getElementById('ed-dots'), [...edTrack.children], {
+    name: 'Editorial',
+    onChange: (i, n) => { prev.disabled = i <= 0; next.disabled = i >= n - 1; }
+  });
+  prev.addEventListener('click', () => ed.go(Math.max(0, ed.index() - 1)));
+  next.addEventListener('click', () => ed.go(Math.min(ed.pages() - 1, ed.index() + 1)));
+  /* Autoplay every 6s; pause while hovered, focused or off-screen; off for reduced motion */
+  let hold = false, seen = false;
+  const car = edTrack.closest('.carousel');
+  car.addEventListener('mouseenter', () => hold = true);
+  car.addEventListener('mouseleave', () => hold = false);
+  car.addEventListener('focusin', () => hold = true);
+  car.addEventListener('focusout', () => hold = false);
+  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(car);
+  if (!reduce) setInterval(() => {
+    if (hold || !seen || document.hidden) return;
+    const i = ed.index();
+    ed.go(i >= ed.pages() - 1 ? 0 : i + 1);
+  }, 6000);
+  edTrack.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+  });
+
+  /* Archive covers: one dot per scroll stop */
+  const covers = document.getElementById('covers');
+  carousel(covers, document.getElementById('cover-dots'), [...covers.children], {
+    name: 'Archive position',
+    pages: () => {
+      const max = covers.scrollWidth - covers.clientWidth;
+      return max <= 1 ? 1 : 3;
+    }
+  });
+
+  /* Subscribe (prototype only) */
+  const form = document.getElementById('sub-form'), note = document.getElementById('sub-note');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = form.email.checkValidity() && form.email.value;
+    note.textContent = ok ? 'Thanks. This prototype does not store emails yet.' : 'Enter a valid email address.';
+  });
+})();
+</script>
+</body>
+</html>
