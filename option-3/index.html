@@ -82,7 +82,6 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 .vrule{grid-column:4;height:1182px;margin-top:-2px;background:#e5e5e5}
 .side{grid-column:6;margin-top:2px}
 .latest .art{display:block;width:100%;aspect-ratio:685/406.79;border-radius:4px;overflow:hidden;background:var(--tint)}
-.latest .art > img{width:100%;height:100%;object-fit:cover}
 .latest .text{margin-top:22px;padding-bottom:24px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:22px}
 .latest .text > div{display:flex;flex-direction:column;gap:8px}
 .latest h2{margin:0;font-weight:600;font-size:22px;line-height:28px}
@@ -266,8 +265,17 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 .art-open:hover{background:#d9d9d9}
 .latest .art .art-open img{width:14.333px;height:14.333px;max-width:none}
 .art-dots{position:absolute;left:50%;top:calc(377 / 406.79 * 100%);transform:translateX(-50%);display:flex;gap:4px}
-.art-dots i{width:8px;height:8px;border-radius:4px;background:#b4b4b4}
-.art-dots i.on{width:16px;background:#000}
+.art-dots button{position:relative;width:8px;height:8px;border-radius:4px;background:#b4b4b4;transition:width .25s,background-color .25s}
+.art-dots button[aria-current="true"]{width:16px;background:#000}
+.art-dots button::after{content:"";position:absolute;inset:-8px -2px}
+.art-track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.art-track::-webkit-scrollbar{display:none}
+.art-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.art-track:focus-visible{outline-offset:-3px}
+.art-slide{flex:0 0 100%;height:100%;position:relative;scroll-snap-align:start}
+.latest .art-slide:first-child img{width:100%;height:100%;object-fit:cover}
+.latest .art-slide.page img{position:absolute;left:50%;top:calc(36 / 406.79 * 100%);height:calc(341 / 406.79 * 100%);width:auto;max-width:none;transform:translateX(-50%);
+  box-shadow:0 1px 2px rgba(18,18,18,.06),0 10px 28px rgba(18,18,18,.10)}
 .sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow-y:auto;overscroll-behavior:contain}
 .sheet::backdrop{background:rgba(18,18,18,.4);backdrop-filter:blur(4px)}
 .sheet-card{position:relative;width:min(1184px,100% - 64px);margin:90px auto;background:#fff;border-radius:16px;padding:72px 72px 112px;
@@ -355,9 +363,14 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
     <div class="lead-grid">
       <div class="main">
         <article class="latest">
-          <div class="art"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3">
+          <div class="art">
+            <div class="art-track" id="art-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Pages from Vol. 60 No. 3">
+              <div class="art-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3" draggable="false"></div>
+              <div class="art-slide page" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="assets/page-contents.jpg" alt="Contents page of Vol. 60 No. 3" draggable="false"></div>
+              <div class="art-slide page" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="assets/page-editorial.jpg" alt="First page of the editorial, The Long View of LLM Use in Scholarship" draggable="false"></div>
+            </div>
             <button type="button" class="art-open" id="issue-open" aria-haspopup="dialog" aria-controls="issue-sheet" aria-label="Open the Vol. 60 No. 3 PDF"><img src="assets/expand.svg" alt=""></button>
-            <div class="art-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+            <div class="art-dots" id="art-dots"><button type="button" aria-label="Show page 1" aria-current="true"></button><button type="button" aria-label="Show page 2"></button><button type="button" aria-label="Show page 3"></button></div>
           </div>
           <div class="text">
             <div>
@@ -662,6 +675,38 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   const frame = document.getElementById('reader-frame');
   const READER = 'https://journals.uc.edu/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=%2Findex.php%2Fvl%2Fissue%2Fdownload%2F635%2F287#page=1&zoom=page-fit';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Issue card carousel: swipe / trackpad / mouse drag, dots, arrow keys */
+  const track = document.getElementById('art-track');
+  const dots = [...document.querySelectorAll('#art-dots button')];
+  const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  track.addEventListener('scroll', () => {
+    const i = current();
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  }, { passive: true });
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(current() + 1, dots.length - 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(current() - 1, 0)); }
+  });
+  let drag = null;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, start: current() };
+    track.classList.add('dragging'); track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', e => { if (drag) track.scrollLeft = drag.left - (e.clientX - drag.x); });
+  const endDrag = e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, w = track.clientWidth;
+    let i = drag.start; if (dx < -w * 0.15) i++; else if (dx > w * 0.15) i--;
+    i = Math.max(0, Math.min(dots.length - 1, i));
+    drag = null; go(i);
+    setTimeout(() => track.classList.remove('dragging'), still.matches ? 0 : 450);
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
   const morph = (from, to) => {
     const dx = from.left - to.left, dy = from.top - to.top;
     return `translate(${dx}px,${dy}px) scale(${from.width / to.width},${from.height / to.height})`;
