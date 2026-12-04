@@ -82,7 +82,7 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 .vrule{grid-column:4;height:1182px;margin-top:-2px;background:#e5e5e5}
 .side{grid-column:6;margin-top:2px}
 .latest .art{display:block;width:100%;aspect-ratio:685/406.79;border-radius:4px;overflow:hidden;background:var(--tint)}
-.latest .art img{width:100%;height:100%;object-fit:cover}
+.latest .art > img{width:100%;height:100%;object-fit:cover}
 .latest .text{margin-top:22px;padding-bottom:24px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:22px}
 .latest .text > div{display:flex;flex-direction:column;gap:8px}
 .latest h2{margin:0;font-weight:600;font-size:22px;line-height:28px}
@@ -262,9 +262,9 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 
 /* ---------- Latest Issue card arrow + PDF sheet (Figma 578:1432 / 576:3888) ---------- */
 .latest .art{position:relative}
-.art-open{position:absolute;top:12px;right:13px;width:43px;height:43px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;transition:background .15s}
-.art-open:hover{background:#e5e5e5}
-.art-open img{width:14.333px;height:14.333px}
+.art-open{position:absolute;top:12px;right:13px;width:43px;height:43px;border-radius:50%;background:#e5e5e5;display:grid;place-items:center;transition:background .15s}
+.art-open:hover{background:#d9d9d9}
+.latest .art .art-open img{width:14.333px;height:14.333px;max-width:none}
 .art-dots{position:absolute;left:50%;top:calc(377 / 406.79 * 100%);transform:translateX(-50%);display:flex;gap:4px}
 .art-dots i{width:8px;height:8px;border-radius:4px;background:#b4b4b4}
 .art-dots i.on{width:16px;background:#000}
@@ -539,7 +539,7 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
         <p class="summary">This issue opens with the final installment of a three-part editorial series on generative AI and scholarship. It features studies on glaucoma medication packaging and Thai typeface legibility, alongside conversations on teaching design research and trust in AI.</p>
         <div class="sheet-actions">
           <a class="pill dark" href="https://journals.uc.edu/index.php/vl/issue/download/635/287" download>Download PDF <span aria-hidden="true">›</span></a>
-          <button type="button" class="pill line" id="reader-expand">Expand <span aria-hidden="true">›</span></button>
+          <a class="pill line" href="https://journals.uc.edu/index.php/vl/issue/view/635/287" target="_blank" rel="noopener">Expand <span aria-hidden="true">›</span></a>
         </div>
       </div>
       <div>
@@ -690,11 +690,6 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   sheet.addEventListener('close', () => opener.focus());
-  /* Expand: the reader goes full screen */
-  document.getElementById('reader-expand').addEventListener('click', () => {
-    const r = document.getElementById('reader');
-    (r.requestFullscreen || r.webkitRequestFullscreen || (() => {})).call(r);
-  });
 })();
 </script>
 </body>
