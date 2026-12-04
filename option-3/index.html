@@ -158,13 +158,35 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 .acard .card-title{color:#1a1a1a}
 
 /* ---------- Explore archives (540:2405) ---------- */
-.archives{position:relative;background:var(--tint);height:814px;overflow:hidden}
-.archives .head{position:absolute;left:var(--edge);right:max(16px,(100% - var(--wrap)) / 2);top:64px;height:65px;padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+.archives{position:relative;background:var(--tint);padding:64px 0 72px;overflow:hidden}
+.archives .head{margin:0 max(16px,(100% - var(--wrap)) / 2) 0 var(--edge);height:65px;padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+/* Archives carousel (after getsphere.com): off-white cards, lift + image grow on hover, tick pager */
+.arc-viewport{margin-top:18px}
+.arc-track{list-style:none;margin:0;padding:36px var(--edge) 8px;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
+.arc-track::-webkit-scrollbar{display:none}
+.acv{flex:0 0 300px;scroll-snap-align:start}
+.acv a{display:flex;flex-direction:column;height:100%;padding:8px;border-radius:6px;background:#fff;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.acv .pic{display:block;position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:#eceef0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.acv .pic img{width:100%;height:100%;object-fit:cover}
+.acv .body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px 12px 12px}
+.acv .chip{padding:4px 10px;border-radius:4px;background:#ecebe7;font-size:12px;line-height:16px;color:#555}
+.acv .t{margin-top:14px;font:400 22px/28px var(--serif);color:#1d1d1f}
+.acv .go{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:16px;color:#777}
+.acv a:hover,.acv a:focus-visible{transform:translateY(-28px)}
+.acv a:hover .pic,.acv a:focus-visible .pic{transform:scale(1.049)}
+.acv a:hover .go{color:#1d1d1f}
+.arc-pager{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:40px}
+.arc-arrow{width:24px;height:24px;display:grid;place-items:center;color:#1d1d1f}
+.arc-arrow:disabled{opacity:.3;cursor:default}
+.arc-ticks{display:flex;align-items:flex-end;height:26px}
+.arc-ticks button{position:relative;width:41px;height:26px}
+.arc-ticks button::before{content:"";position:absolute;left:20px;bottom:0;width:1px;height:20px;background:#5e625e;transition:height .3s,background-color .3s,width .3s}
+.arc-ticks button[aria-current="true"]::before{height:26px;width:2px;left:19.5px;background:#000}
+.arc-ticks button:hover::before{background:#000}
+@media (prefers-reduced-motion:reduce){.acv a,.acv .pic{transition:none}}
 .archives h2{margin:0;font-weight:600;font-size:36px;line-height:44px;color:#1d1d1f}
 .text-link{display:inline-flex;align-items:center;font:400 17px/1 Inter,var(--sans);color:#121212}
 .text-link img{width:16px;height:16px;transform:rotate(-90deg)}
-.covers{position:absolute;left:var(--edge);right:0;top:175px;display:flex;gap:21.76px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:32px}
-.covers::-webkit-scrollbar{display:none}
 .issue{flex:0 0 282.6px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14.29px;padding:11.76px 11.76px 17.64px}
 .issue img{width:100%;height:352.71px;object-fit:cover;border-radius:3.57px}
 .issue .cap{display:flex;align-items:center;justify-content:space-between}
@@ -172,8 +194,6 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 .issue .name{margin:0;font-weight:600;font-size:19.64px;line-height:25px;color:#201613}
 .issue .when{margin:0;font-weight:500;font-size:12.5px;line-height:16.07px;color:var(--meta)}
 .btn-outline{border:.89px solid #555;color:#555;padding:10.71px 19.64px;font-size:12.5px;line-height:16.07px}
-.pager{position:absolute;left:50%;top:690px;transform:translateX(-50%);display:flex;align-items:center;padding:23px 24px;border-radius:28px;background:rgba(233,233,235,.54)}
-.pager img{width:40px;height:8px}
 
 /* ---------- Subscribe + footer (544:2186) ---------- */
 .subscribe{background:var(--dark);color:#fff;height:341px;padding:96px 16px 0;display:flex;flex-direction:column;align-items:center;gap:28px}
@@ -245,13 +265,15 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   .row .text{height:auto;padding:12px 0 12px 16px}
   .row .text > div{height:auto !important}
   .thumb img{object-fit:contain !important}
-  .archives{height:auto;padding:48px 0}
-  .archives .head,.covers,.pager{position:static;transform:none}
-  .archives .head{padding:0 16px;height:auto}
+  .archives{padding:48px 0 56px}
+  .archives .head{height:auto}
   .archives h2{font-size:28px;line-height:36px}
-  .covers{margin-top:24px;padding-left:16px;scroll-padding-left:16px}
-  .pager{width:max-content;margin:24px auto 0}
-  .subscribe{height:auto;padding-bottom:64px}
+  .acv{flex-basis:248px}
+  .acv .t{font-size:19px;line-height:25px}
+  .arc-ticks button{width:24px}
+  .arc-ticks button::before{left:11.5px}
+  .arc-ticks button[aria-current="true"]::before{left:11px}
+      .subscribe{height:auto;padding-bottom:64px}
   .subscribe form{flex-direction:column;width:100%;max-width:380px}
   .subscribe input{width:100%}
   .footer nav{flex-wrap:wrap;gap:32px 24px}
@@ -505,14 +527,59 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
     <h2 id="arch-title">Explore Archives</h2>
     <a class="text-link" href="https://journals.uc.edu/index.php/vl/issue/archive">View all<img src="assets/chevron-dark.svg" alt=""></a>
   </div>
-  <div class="covers">
-    <div class="issue"><img src="assets/cover-60-2.png" alt="Cover of Vol. 60 No. 2"><div class="cap"><div><p class="name">Issue 60.2</p><p class="when">July 2026</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/634" aria-label="Read Issue 60.2">Read</a></div></div>
-    <div class="issue"><img src="assets/cover-60-1.jpg" alt="Cover of Vol. 60 No. 1"><div class="cap"><div><p class="name">Issue 60.1</p><p class="when">April 2026</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/632" aria-label="Read Issue 60.1">Read</a></div></div>
-    <div class="issue"><img src="assets/cover-59-yearbook.jpg" alt="Cover of the Volume 59 Yearbook"><div class="cap"><div><p class="name">Vol. 59 Yearbook</p><p class="when">2025</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/633" aria-label="Read the Volume 59 Yearbook">Read</a></div></div>
-    <div class="issue" style="flex-basis:284.63px;padding:11.54px 11.54px 17.3px"><img src="assets/cover-59-3.jpg" alt="Cover of Vol. 59 No. 3" style="height:346.06px"><div class="cap"><div><p class="name">Issue 59.3</p><p class="when">December 2025</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/626" aria-label="Read Issue 59.3">Read</a></div></div>
-    <div class="issue" style="flex-basis:284.63px;padding:11.54px 11.54px 17.3px"><img src="assets/cover-59-3.jpg" alt="Cover of Vol. 59 No. 3" style="height:346.06px"><div class="cap"><div><p class="name">Issue 59.3</p><p class="when">December 2025</p></div><a class="btn btn-outline" href="https://journals.uc.edu/index.php/vl/issue/view/626" aria-label="Read Issue 59.3">Read</a></div></div>
+  <div class="arc-viewport">
+    <ul class="arc-track" id="arc-track" aria-label="Past issues">
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/634">
+        <span class="pic"><img src="assets/archive-634.jpg" alt="Cover of Vol. 60 No. 2" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 60 No. 2</span><span class="t">July 2026</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/632">
+        <span class="pic"><img src="assets/archive-632.jpg" alt="Cover of Vol. 60 No. 1" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 60 No. 1</span><span class="t">April 2026</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/633">
+        <span class="pic"><img src="assets/archive-633.jpg" alt="Cover of Vol. 59" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 59</span><span class="t">Volume 59 Yearbook</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/626">
+        <span class="pic"><img src="assets/archive-626.jpg" alt="Cover of Vol. 59 No. 3" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 59 No. 3</span><span class="t">Student Research Special Issue (December 2025)</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/624">
+        <span class="pic"><img src="assets/archive-624.jpg" alt="Cover of Vol. 59 No. 2" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 59 No. 2</span><span class="t">August 2025</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/623">
+        <span class="pic"><img src="assets/archive-623.jpg" alt="Cover of Vol. 59 No. 1" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 59 No. 1</span><span class="t">Visible Language Consortium (April 2025)</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/603">
+        <span class="pic"><img src="assets/archive-603.jpg" alt="Cover of Vol. 58 No. 3" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 58 No. 3</span><span class="t">December 2024</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/602">
+        <span class="pic"><img src="assets/archive-602.jpg" alt="Cover of Vol. 58 No. 2" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 58 No. 2</span><span class="t">August 2024</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/593">
+        <span class="pic"><img src="assets/archive-593.jpg" alt="Cover of Vol. 58 No. 1" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 58 No. 1</span><span class="t">April 2024</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/584">
+        <span class="pic"><img src="assets/archive-584.jpg" alt="Cover of Vol. 57 No. 3" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 57 No. 3</span><span class="t">December 2023</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+      <li class="acv"><a href="https://journals.uc.edu/index.php/vl/issue/view/576">
+        <span class="pic"><img src="assets/archive-576.jpg" alt="Cover of Vol. 57 No. 2" loading="lazy" draggable="false"></span>
+        <span class="body"><span class="chip">Vol. 57 No. 2</span><span class="t">August 2023</span><span class="go">Read issue <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4-4 4"/></svg></span></span>
+      </a></li>
+    </ul>
   </div>
-  <div class="pager" aria-hidden="true"><img src="assets/pagination.svg" alt=""></div>
+  <div class="arc-pager" id="arc-pager">
+    <button type="button" class="arc-arrow" id="arc-prev" aria-label="Previous issues"><svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1 1 8l7 7"/></svg></button>
+    <div class="arc-ticks" id="arc-ticks"></div>
+    <button type="button" class="arc-arrow" id="arc-next" aria-label="Next issues"><svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l7 7-7 7"/></svg></button>
+  </div>
 </section>
 </main>
 
@@ -689,6 +756,36 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   const frame = document.getElementById('reader-frame');
   const READER = 'https://journals.uc.edu/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=%2Findex.php%2Fvl%2Fissue%2Fdownload%2F635%2F287#page=1&zoom=page-fit';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Archives carousel: arrows and one tick per scroll stop; the active tick follows the scroll */
+  const arcTrack = document.getElementById('arc-track');
+  const arcCards = [...arcTrack.children];
+  const ticksBox = document.getElementById('arc-ticks');
+  const prevBtn = document.getElementById('arc-prev'), nextBtn = document.getElementById('arc-next');
+  const step = () => arcCards[1].offsetLeft - arcCards[0].offsetLeft;
+  const maxScroll = () => arcTrack.scrollWidth - arcTrack.clientWidth;
+  const stops = () => Math.max(1, Math.ceil(maxScroll() / step() - 0.05) + 1);
+  const arcIndex = () => arcTrack.scrollLeft >= maxScroll() - 2 ? stops() - 1 : Math.round(arcTrack.scrollLeft / step());
+  const arcGo = i => arcTrack.scrollTo({ left: Math.max(0, Math.min(stops() - 1, i)) * step(), behavior: still.matches ? 'auto' : 'smooth' });
+  let ticks = [];
+  const buildTicks = () => {
+    const n = stops();
+    if (ticks.length === n) return;
+    ticksBox.innerHTML = Array.from({ length: n }, (_, k) => `<button type="button" aria-label="Show issues from ${arcCards[k].querySelector('.chip').textContent}"></button>`).join('');
+    ticks = [...ticksBox.children];
+    ticks.forEach((t, k) => t.addEventListener('click', () => arcGo(k)));
+  };
+  const arcSync = () => {
+    const i = arcIndex();
+    ticks.forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    prevBtn.disabled = arcTrack.scrollLeft <= 2;
+    nextBtn.disabled = arcTrack.scrollLeft >= maxScroll() - 2;
+  };
+  prevBtn.addEventListener('click', () => arcGo(arcIndex() - 1));
+  nextBtn.addEventListener('click', () => arcGo(arcIndex() + 1));
+  arcTrack.addEventListener('scroll', arcSync, { passive: true });
+  addEventListener('resize', () => { buildTicks(); arcSync(); });
+  buildTicks(); arcSync();
 
   /* Issue card page stack: 10 pages cycle through the three sheets. Tap or swipe sends the front sheet to the back. */
   const deck = document.getElementById('deck');
