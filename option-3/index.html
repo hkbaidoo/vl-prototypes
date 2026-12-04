@@ -260,45 +260,50 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   .footer nav div{flex:1 1 140px}
 }
 
-/* ---------- Latest Issue panel: opens small from the Read arrow, can expand to fill or close ---------- */
-.sheet{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:var(--ink);
-  width:min(560px,100vw - 32px);height:min(620px,100dvh - 32px);max-width:none;max-height:none;overflow:hidden;
-  box-shadow:0 30px 60px -12px rgba(18,18,18,.25),0 18px 36px -18px rgba(18,18,18,.3);
-  transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
-.sheet::backdrop{background:rgba(18,18,18,.35);backdrop-filter:blur(2px)}
-.sheet.full{width:calc(100vw - 32px);height:calc(100dvh - 32px)}
-.sheet .tools{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:2}
-.sheet .tools button{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:#f3f3f3;color:var(--ink)}
-.sheet .tools button:hover{background:#e9e9e9}
-.sheet .tools svg{width:16px;height:16px}
-.sheet .shrink-ico{display:none}
-.sheet.full .grow-ico{display:none}
-.sheet.full .shrink-ico{display:block}
-.sheet .scroll{height:100%;overflow:auto;padding:32px}
-.sheet .body{display:grid;gap:24px}
-.sheet .cover{border-radius:4px;overflow:hidden;background:var(--tint)}
-.sheet .cover img{width:100%;aspect-ratio:685/406.79;object-fit:cover}
-.sheet h2{margin:8px 0 0;font-weight:600;font-size:22px;line-height:28px;padding-right:88px}
-.sheet .summary{margin:12px 0 0;font:400 16px/22px var(--serif);color:var(--body)}
-.sheet .btn-read{margin-top:20px}
-.sheet .toc-head{margin:0 0 4px;font-weight:600;font-size:14px;line-height:20px}
-.sheet .toc{list-style:none;margin:0;padding:0}
-.sheet .toc a{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.sheet .toc li:last-child a{border-bottom:0}
-.sheet .toc a:hover .card-title{text-decoration:underline;text-underline-offset:3px}
-.sheet .toc .card-title{font-size:15px;line-height:20px}
-.sheet .toc .byline{font-size:13px}
-.sheet.full .scroll{padding:56px clamp(24px,6vw,96px)}
-.sheet.full .body{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1212px;margin:0 auto}
-.sheet.full .intro{position:sticky;top:0;align-self:start}
-@media (max-width:600px){
-  .sheet{inset:auto 0 0 0;margin:0;width:100vw;height:min(78dvh,620px);border-radius:16px 16px 0 0}
-  .sheet.full{width:100vw;height:100dvh;border-radius:0}
-  .sheet .scroll,.sheet.full .scroll{padding:24px 16px}
-  .sheet.full .body{grid-template-columns:1fr}
-  .sheet.full .intro{position:static}
+/* ---------- Latest Issue card arrow + PDF sheet (Figma 578:1432 / 576:3888) ---------- */
+.latest .art{position:relative}
+.art-open{position:absolute;top:12px;right:13px;width:43px;height:43px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;transition:background .15s}
+.art-open:hover{background:#e5e5e5}
+.art-open img{width:14.333px;height:14.333px}
+.art-dots{position:absolute;left:50%;top:calc(377 / 406.79 * 100%);transform:translateX(-50%);display:flex;gap:4px}
+.art-dots i{width:8px;height:8px;border-radius:4px;background:#b4b4b4}
+.art-dots i.on{width:16px;background:#000}
+.sheet{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow-y:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(18,18,18,.4);backdrop-filter:blur(4px)}
+.sheet-card{position:relative;width:min(1296px,100% - 144px);margin:56px auto;background:#fff;border-radius:16px;padding:64px clamp(24px,8vw,104px) 236px;
+  box-shadow:0 30px 60px -12px rgba(18,18,18,.25)}
+.sheet-close{position:sticky;top:24px;float:right;margin:-40px calc(-1 * clamp(24px,8vw,104px) + 24px) 0 0;width:43px;height:43px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;z-index:2}
+.sheet-close:hover{background:#e5e5e5}
+.sheet-head{display:grid;grid-template-columns:minmax(0,560px) minmax(0,440px);justify-content:space-between;column-gap:48px;min-height:420px}
+.sheet .label .date{color:var(--meta)}
+.sheet h2{margin:16px 0 0;font-weight:600;font-size:32px;line-height:38px}
+.sheet .summary{margin:16px 0 0;font:400 16px/24px var(--serif);color:var(--body)}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:980px;font-size:14px;line-height:16px;white-space:nowrap}
+.pill.dark{background:#000;color:#fff}
+.pill.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d0d0d0}
+.pill.line:hover{background:#f6f6f6}
+.toc-head{margin:0;font-weight:600;font-size:14px;line-height:20px}
+.toc{list-style:none;margin:14px 0 0;padding:0}
+.toc a{display:flex;flex-direction:column;gap:6px;padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+.toc .label{font-size:11px;line-height:13px}
+.toc .t{margin:0;font-weight:500;font-size:15px;line-height:20px;color:var(--ink)}
+.toc li:last-child a{margin-bottom:0}
+.toc a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.reader{margin-top:56px;height:1624px;border-radius:8px;overflow:hidden;background:#2b2a33}
+.reader iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:900px){
+  .sheet-card{width:calc(100% - 32px);margin:32px auto;padding:64px 24px 48px}
+  .sheet-close{margin-right:0}
+  .sheet-head{grid-template-columns:1fr;row-gap:40px;min-height:0}
+  .reader{margin-top:40px}
 }
-@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+@media (max-width:600px){
+  .sheet-card{width:100%;margin:40px 0 0;border-radius:16px 16px 0 0;padding:72px 16px 32px;min-height:calc(100dvh - 40px)}
+  .sheet-close{top:16px;margin-top:-56px}
+  .sheet h2{font-size:24px;line-height:30px}
+  .reader{height:78dvh}
+}
 </style>
 </head>
 <body>
@@ -350,14 +355,17 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
     <div class="lead-grid">
       <div class="main">
         <article class="latest">
-          <a class="art" href="https://journals.uc.edu/index.php/vl/issue/view/635"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3"></a>
+          <div class="art"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3">
+            <button type="button" class="art-open" id="issue-open" aria-haspopup="dialog" aria-controls="issue-sheet" aria-label="Open the Vol. 60 No. 3 PDF"><img src="assets/expand.svg" alt=""></button>
+            <div class="art-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+          </div>
           <div class="text">
             <div>
               <p class="label">LATEST ISSUE  •  <span class="date">NOV 16, 2026  </span></p>
               <h2>Vol. 60 No. 3 (2026): November 2026</h2>
               <p class="summary">This issue opens with the final installment of a three-part editorial series on generative AI and scholarship. It features studies on glaucoma medication packaging and Thai typeface legibility, alongside conversations on teaching design research and trust in AI.</p>
             </div>
-            <button type="button" class="btn btn-read" id="issue-open" aria-haspopup="dialog" aria-controls="issue-sheet">Read<span class="chev"><img src="assets/chevron-read-white.svg" alt=""></span></button>
+            <a class="btn btn-read" href="https://journals.uc.edu/index.php/vl/issue/view/635">Read<span class="chev"><img src="assets/chevron-read-white.svg" alt=""></span></a>
           </div>
         </article>
 
@@ -522,33 +530,30 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
 </footer>
 
 <dialog class="sheet" id="issue-sheet" aria-labelledby="sheet-title">
-  <div class="tools">
-    <button type="button" id="sheet-size" aria-label="Expand to full screen">
-      <svg class="grow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>
-      <svg class="shrink-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5h-4v-4M9.5 6.5 14 2M2.5 9.5h4v4M6.5 9.5 2 14"/></svg>
-    </button>
-    <button type="button" id="sheet-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4 4 12M4 4l8 8"/></svg></button>
-  </div>
-  <div class="scroll">
-    <div class="body">
-      <div class="intro">
-        <div class="cover"><img src="assets/latest-issue.png" alt="Cover and first page of Vol. 60 No. 3"></div>
-        <p class="label" style="margin-top:20px">LATEST ISSUE  •  <span class="date">NOV 16, 2026</span></p>
+  <div class="sheet-card">
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0.75 0.75 11.25 11.25M11.25 0.75 0.75 11.25"/></svg></button>
+    <div class="sheet-head">
+      <div>
+        <p class="label">LATEST ISSUE  •  <span class="date">NOV 16, 2026</span></p>
         <h2 id="sheet-title">Vol. 60 No. 3 (2026): November 2026</h2>
         <p class="summary">This issue opens with the final installment of a three-part editorial series on generative AI and scholarship. It features studies on glaucoma medication packaging and Thai typeface legibility, alongside conversations on teaching design research and trust in AI.</p>
-        <a class="btn btn-read" href="https://journals.uc.edu/index.php/vl/issue/view/635">Read full issue<span class="chev"><img src="assets/chevron-read-white.svg" alt=""></span></a>
+        <div class="sheet-actions">
+          <a class="pill dark" href="https://journals.uc.edu/index.php/vl/issue/download/635/287" download>Download PDF <span aria-hidden="true">›</span></a>
+          <button type="button" class="pill line" id="reader-expand">Expand <span aria-hidden="true">›</span></button>
+        </div>
       </div>
       <div>
         <h3 class="toc-head">In this issue</h3>
         <ul class="toc">
-          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9112"><p class="label">EDITORIAL</p><p class="card-title">The Long View of LLM Use in Scholarship</p><p class="byline">Matthew Peterson • pp iv–xxxiii</p></a></li>
-          <li><a href="https://journals.uc.edu/index.php/vl/article/view/8915"><p class="label">RESEARCH ARTICLE</p><p class="card-title">Redesigning Glaucoma Medication Packaging: Effects on Product Identification and Perceived Readability</p><p class="byline">Sofie Beier, Koen Rummens, Miriam Kolko • pp 240–254</p></a></li>
-          <li><a href="https://journals.uc.edu/index.php/vl/article/view/8972"><p class="label">RESEARCH ARTICLE</p><p class="card-title">Age-Related Differences in Thai Typeface Legibility: The Influence of Looped Letters</p><p class="byline">Héctor Mangas, Peter Biľak, Roberto Arista, Sofie Beier • pp 255–277</p></a></li>
-          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9113"><p class="label">INVITED ARTICLE</p><p class="card-title">Reflections on “Reflections on Teaching Research”: Continuing the Conversation</p><p class="byline">Sharon Helmer Poggenpohl, … Deborah Littlejohn • pp 278–318</p></a></li>
-          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9114"><p class="label">DISPATCHES</p><p class="card-title">A Space of If: A Conversation on Trust, AI, and Design</p><p class="byline">Sarah Gold, Helen Armstrong • pp 319–328</p></a></li>
+          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9112"><p class="label">EDITORIAL  •  <span class="date">pp iv–xxxiii</span></p><p class="t">The Long View of LLM Use in Scholarship</p></a></li>
+          <li><a href="https://journals.uc.edu/index.php/vl/article/view/8915"><p class="label">RESEARCH ARTICLE  •  <span class="date">pp 240–254</span></p><p class="t">Redesigning Glaucoma Medication Packaging: Effects on Product Identification and Perceived Readability</p></a></li>
+          <li><a href="https://journals.uc.edu/index.php/vl/article/view/8972"><p class="label">RESEARCH ARTICLE  •  <span class="date">pp 255–277</span></p><p class="t">Age-Related Differences in Thai Typeface Legibility: The Influence of Looped Letters</p></a></li>
+          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9113"><p class="label">INVITED ARTICLE  •  <span class="date">pp 278–318</span></p><p class="t">Reflections on “Reflections on Teaching Research”: Continuing the Conversation</p></a></li>
+          <li><a href="https://journals.uc.edu/index.php/vl/article/view/9114"><p class="label">DISPATCHES  •  <span class="date">pp 319–328</span></p><p class="t">A Space of If: A Conversation on Trust, AI, and Design</p></a></li>
         </ul>
       </div>
     </div>
+    <div class="reader" id="reader"><iframe id="reader-frame" title="Vol. 60 No. 3 full issue PDF" allow="fullscreen" allowfullscreen></iframe></div>
   </div>
 </dialog>
 <script>
@@ -649,40 +654,47 @@ a.card-link:hover .card-title{text-decoration:underline;text-underline-offset:3p
   /* Subscribe: prototype only */
   document.getElementById('sub-form').addEventListener('submit', e => e.preventDefault());
 
-  /* Latest Issue panel: grows out of the Read arrow (small), expand toggles full screen, X / Esc / backdrop close */
+  /* Latest Issue: the card's expand arrow grows the card into the sheet; × / Esc / click outside shrinks it back */
   const sheet = document.getElementById('issue-sheet');
   const opener = document.getElementById('issue-open');
-  const sizeBtn = document.getElementById('sheet-size');
+  const cardEl = opener.closest('.art');
+  const sheetCard = sheet.querySelector('.sheet-card');
+  const frame = document.getElementById('reader-frame');
+  const READER = 'https://journals.uc.edu/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=%2Findex.php%2Fvl%2Fissue%2Fdownload%2F635%2F287#page=1&zoom=page-fit';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const setFull = on => {
-    sheet.classList.toggle('full', on);
-    sizeBtn.setAttribute('aria-label', on ? 'Shrink panel' : 'Expand to full screen');
+  const morph = (from, to) => {
+    const dx = from.left - to.left, dy = from.top - to.top;
+    return `translate(${dx}px,${dy}px) scale(${from.width / to.width},${from.height / to.height})`;
   };
   opener.addEventListener('click', () => {
-    setFull(false);
+    if (!frame.src) frame.src = READER;
     sheet.showModal();
-    sheet.querySelector('.scroll').scrollTop = 0;
+    sheet.scrollTop = 0;
     if (still.matches) return;
-    const a = opener.getBoundingClientRect(), b = sheet.getBoundingClientRect();
-    const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
-    sheet.animate([
-      { transform: `translate(${dx}px,${dy}px) scale(${a.width / b.width},${a.height / b.height})`, opacity: .4 },
-      { transform: 'none', opacity: 1 }
-    ], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    const to = sheetCard.getBoundingClientRect();
+    const vis = { left: to.left, top: to.top, width: to.width, height: Math.min(to.height, innerHeight - to.top) };
+    sheetCard.style.transformOrigin = 'top left';
+    sheetCard.animate([{ transform: morph(cardEl.getBoundingClientRect(), vis), borderRadius: '4px' }, { transform: 'none', borderRadius: '16px' }],
+      { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
   });
-  sizeBtn.addEventListener('click', () => setFull(!sheet.classList.contains('full')));
   const closeSheet = () => {
-    if (still.matches || !sheet.open) { sheet.close(); return; }
-    const a = opener.getBoundingClientRect(), b = sheet.getBoundingClientRect();
-    const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
-    sheet.animate([{ transform: 'none', opacity: 1 },
-      { transform: `translate(${dx}px,${dy}px) scale(${a.width / b.width},${a.height / b.height})`, opacity: 0 }],
-      { duration: 260, easing: 'ease-in' }).onfinish = () => sheet.close();
+    if (!sheet.open) return;
+    if (still.matches) { sheet.close(); return; }
+    const to = sheetCard.getBoundingClientRect();
+    const vis = { left: to.left, top: Math.max(to.top, 0), width: to.width, height: Math.min(to.bottom, innerHeight) - Math.max(to.top, 0) };
+    sheetCard.style.transformOrigin = `0 ${vis.top - to.top}px`;
+    sheetCard.animate([{ transform: 'none', opacity: 1 }, { transform: morph(cardEl.getBoundingClientRect(), vis), opacity: 0 }],
+      { duration: 280, easing: 'ease-in' }).onfinish = () => sheet.close();
   };
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
   sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   sheet.addEventListener('close', () => opener.focus());
+  /* Expand: the reader goes full screen */
+  document.getElementById('reader-expand').addEventListener('click', () => {
+    const r = document.getElementById('reader');
+    (r.requestFullscreen || r.webkitRequestFullscreen || (() => {})).call(r);
+  });
 })();
 </script>
 </body>
