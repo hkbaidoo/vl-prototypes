@@ -1181,6 +1181,12 @@ body .archives.arc9-sec{padding:50px 0 56px}
   .reveal7 .summary7{max-width:calc(400px + 140px * var(--p));font-size:calc(15.4px + 3.6px * var(--p));line-height:calc(21.56px + 7.44px * var(--p))}
   .reveal7 .link7{font-size:calc(16px + 2px * var(--p));margin-top:calc(24px + 8px * var(--p))}
 }
+
+/* latest-issue cover: sized by the panel's height (smaller), centred, never cropped */
+.issue7-cover > img{left:50%;right:auto;top:50%;width:auto;height:68%;max-width:72%;object-fit:contain;transform:translate(-50%,-50%)}
+.reveal7 .issue7-cover > img{top:50%;transform:translate(-50%,calc(-50% + (1 - var(--p)) * 28px)) scale(calc(.96 + .04 * var(--p)))}
+@media (max-width:900px){.issue7-cover > img,.reveal7 .issue7-cover > img{height:72%}}
+@media (prefers-reduced-motion:reduce){.reveal7 .issue7-cover > img{transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
