@@ -1172,6 +1172,15 @@ body .archives.arc9-sec{padding:50px 0 56px}
 /* footer subscribe arrow: same red gradient as the main action buttons */
 .foot7-form button{display:grid;place-items:center;width:40px;height:40px;border-radius:4px;background:linear-gradient(to bottom,#ba2e34,#8a2226 48%,#7b1d21);color:#fff;transition:filter .15s}
 .foot7-form button:hover{filter:brightness(1.12)}
+
+/* latest-issue box: type grows with the box as it opens up on scroll (--p goes 0 to 1) */
+@media (min-width:901px){
+  .reveal7 .issue7-text{gap:calc(12px + 6px * var(--p));padding-left:calc(56px + 40px * var(--p))}
+  .reveal7 .issue7-text .label{font-size:calc(12px + 2px * var(--p));line-height:calc(13px + 5px * var(--p))}
+  .reveal7 .issue7-text h2{font-size:calc(28px + 16px * var(--p));line-height:calc(36px + 16px * var(--p));letter-spacing:-.01em}
+  .reveal7 .summary7{max-width:calc(400px + 140px * var(--p));font-size:calc(15.4px + 3.6px * var(--p));line-height:calc(21.56px + 7.44px * var(--p))}
+  .reveal7 .link7{font-size:calc(16px + 2px * var(--p));margin-top:calc(24px + 8px * var(--p))}
+}
 </style>
 </head>
 <body>
