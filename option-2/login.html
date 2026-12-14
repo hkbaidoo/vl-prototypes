@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — Visible Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#121212;--muted:#5f6368;--rule:#e6e6e6;--field:#8a8a8a;--label:#005799;--red:#ea434d}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:400 16px/24px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--label);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;padding:10px 16px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;font:500 14px/20px var(--sans)}
+.skip:focus{top:12px}
+
+/* top bar: logo left, close right (after wise.com) */
+.lg-bar{display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 24px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:6.7px;text-decoration:none}
+.brand .mark{width:36.7px;height:36.7px;transform:scaleX(-1)}
+.brand .word{width:81.7px;height:31.3px}
+.lg-close{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:4px;background:none;color:#161b33;cursor:pointer;text-decoration:none}
+.lg-close:hover{background:#f2f2f2}
+
+main{display:flex;justify-content:center;padding:48px 16px 80px}
+main:focus{outline:none}
+.lg{width:100%;max-width:440px}
+.lg h1{margin:0;text-align:center;font:600 32px/40px var(--sans);letter-spacing:-.01em}
+.lg-switch{margin:10px 0 0;text-align:center;color:var(--muted)}
+.lg-switch button{padding:0;border:0;background:none;font:600 16px/24px var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+
+form{margin-top:32px;display:flex;flex-direction:column;gap:20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f label{font:500 15px/20px var(--sans)}
+.f .opt{font-weight:400;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.in{position:relative}
+.in input{width:100%;height:52px;padding:0 16px;border:1px solid var(--field);border-radius:4px;background:#fff;font:400 16px/1 var(--sans);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.in input:hover{border-color:#5f5f5f}
+.in input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,87,153,.18)}
+.in input[aria-invalid="true"]{border-color:#b3262d}
+.in .eye{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:4px;background:none;color:#161b33;cursor:pointer}
+.in .eye:hover{background:#f2f2f2}
+.in .eye .off{display:none}
+.in .eye[aria-pressed="true"] .on{display:none}
+.in .eye[aria-pressed="true"] .off{display:block}
+.in input[type="password"],.in input.pw{padding-right:52px}
+.hint{margin:0;font:400 13px/18px var(--sans);color:var(--muted)}
+.err{margin:0;font:500 13px/18px var(--sans);color:#b3262d}
+.err[hidden]{display:none}
+.check{display:flex;gap:10px;align-items:flex-start;font:400 14px/20px var(--sans);color:#333}
+.check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
+
+/* primary action = the site's deep red */
+.btn-p{display:inline-flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:4px;border:0;border-radius:4px;background:linear-gradient(to bottom,#ba2e34,#8a2226 48%,#7b1d21);color:#fff;font:500 16px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:filter .15s}
+.btn-p:hover{filter:brightness(1.08)}
+.lg-forgot{display:block;margin:20px auto 0;text-align:center;font:500 15px/20px var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+.or{display:flex;align-items:center;gap:16px;margin:36px 0 20px;color:var(--muted);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--rule)}
+.btn-s{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border:0;border-radius:4px;background:#e4e4e4;color:#141414;font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn-s:hover{background:#d9d9d9}
+.orcid{width:22px;height:22px;flex:none}
+.sso{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:360px){.sso{grid-template-columns:1fr}}
+
+.note{margin:28px 0 0;padding:14px 16px;border-radius:4px;background:#f7f8f9;font:400 14px/20px var(--sans);color:#333}
+.note[hidden]{display:none}
+.lg-foot{margin:40px 0 0;text-align:center;font:400 13px/18px var(--sans);color:var(--muted)}
+.lg-foot a{color:var(--muted)}
+
+[data-mode="login"] .su{display:none}
+[data-mode="signup"] .li{display:none}
+@media (max-width:480px){.lg-bar{height:68px;padding:0 12px 0 16px}main{padding-top:32px}.lg h1{font-size:28px;line-height:36px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to form</a>
+<header class="lg-bar">
+  <a class="brand" href="index.html" aria-label="Visible Language home">
+    <img class="mark" src="assets/vl-logo.png" alt="">
+    <img class="word" src="assets/wordmark-dark.svg" alt="Visible Language">
+  </a>
+  <a class="lg-close" id="lg-close" href="index.html" aria-label="Close and go back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="lg" id="lg" data-mode="login">
+    <h1 id="lg-title"><span class="li">Welcome back</span><span class="su">Create your account</span></h1>
+    <p class="lg-switch li">New to Visible Language? <button type="button" data-to="signup">Sign up</button></p>
+    <p class="lg-switch su">Already have an account? <button type="button" data-to="login">Log in</button></p>
+
+    <form id="lg-form" novalidate>
+      <div class="row2 su">
+        <div class="f"><label for="given">Given name</label><div class="in"><input id="given" autocomplete="given-name"></div></div>
+        <div class="f"><label for="family">Family name</label><div class="in"><input id="family" autocomplete="family-name"></div></div>
+      </div>
+      <div class="f su"><label for="aff">Affiliation <span class="opt">(optional)</span></label><div class="in"><input id="aff" autocomplete="organization"></div></div>
+
+      <div class="f">
+        <label for="email">Your email address</label>
+        <div class="in"><input id="email" type="email" autocomplete="email" aria-describedby="email-err"></div>
+        <p class="err" id="email-err" hidden>Enter a valid email address, like name@university.edu</p>
+      </div>
+      <div class="f">
+        <label for="pw">Your password</label>
+        <div class="in">
+          <input id="pw" class="pw" type="password" autocomplete="current-password" aria-describedby="pw-hint pw-err">
+          <button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="pw">
+            <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="hint su" id="pw-hint">At least 8 characters.</p>
+        <p class="err" id="pw-err" hidden>Enter your password.</p>
+      </div>
+      <label class="check su"><input type="checkbox" id="terms"> <span>I agree to the journal's <a href="https://journals.uc.edu/index.php/vl/about/privacy">privacy statement</a> and to be contacted about my submissions.</span></label>
+
+      <button class="btn-p" type="submit"><span class="li">Log in</span><span class="su">Create account</span></button>
+    </form>
+    <a class="lg-forgot li" href="https://journals.uc.edu/index.php/vl/login/lostPassword">Can't log in?</a>
+
+    <div class="or">Or continue with</div>
+    <div class="sso">
+    <button type="button" class="btn-s" id="sso-google"><svg class="orcid" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6h-4C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Google</button>
+    <a class="btn-s" href="https://orcid.org/signin"><svg class="orcid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><path fill="#fff" d="M8.2 17.4H6.8V7.6h1.4v9.8zm-.7-11.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM10.3 7.6h3.8c3.6 0 5.2 2.6 5.2 4.9 0 2.5-1.9 4.9-5.2 4.9h-3.8V7.6zm1.4 8.5h2.3c3.2 0 3.9-2.4 3.9-3.6 0-1.9-1.2-3.6-3.9-3.6h-2.3v7.2z"/></svg>ORCID</a>
+    </div>
+
+    <p class="note" id="lg-note" role="status" hidden></p>
+    <p class="lg-foot">Visible Language is published on Open Journal Systems. <a href="guide.html">Guide for authors</a></p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const box = document.getElementById('lg'), form = document.getElementById('lg-form'), note = document.getElementById('lg-note');
+  const q = new URLSearchParams(location.search);
+  const pw = document.getElementById('pw');
+  /* mode: ?mode=signup opens sign-up; ?next=submit shows the "Submit your article" context */
+  const setMode = m => {
+    box.dataset.mode = m;
+    document.title = (m === 'signup' ? 'Sign up' : 'Log in') + ' — Visible Language';
+    pw.autocomplete = m === 'signup' ? 'new-password' : 'current-password';
+    note.hidden = true; form.querySelectorAll('.err').forEach(e => e.hidden = true); form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+    const u = new URL(location); u.searchParams.set('mode', m); history.replaceState(null, '', u);
+  };
+  setMode(q.get('mode') === 'signup' ? 'signup' : 'login');
+  box.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) { setMode(b.dataset.to); document.getElementById(box.dataset.mode === 'signup' ? 'given' : 'email').focus(); } });
+
+  /* show / hide password */
+  const eye = document.querySelector('.eye');
+  eye.addEventListener('click', () => { const on = eye.getAttribute('aria-pressed') !== 'true'; eye.setAttribute('aria-pressed', on); eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); pw.type = on ? 'text' : 'password'; });
+
+  /* close: back to where the reader came from on this site, else the homepage */
+  const close = document.getElementById('lg-close');
+  const back = () => { try { const r = new URL(document.referrer); if (r.origin === location.origin && !/login\.html/.test(r.pathname)) return r.href; } catch (e) {} return 'index.html'; };
+  close.href = back();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') location.href = back(); });
+
+  /* prototype: Google sign-in is shown, not wired up */
+  document.getElementById('sso-google').addEventListener('click', () => { note.textContent = 'Prototype only: on the live site this opens Google sign-in, then returns you here signed in.'; note.hidden = false; });
+
+  /* prototype: check the fields, then explain where the real sign-in happens */
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('email'), ee = document.getElementById('email-err'), pe = document.getElementById('pw-err');
+    const okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    const minPw = box.dataset.mode === 'signup' ? 8 : 1, okP = pw.value.length >= minPw;
+    ee.hidden = okE; email.toggleAttribute('aria-invalid', !okE); if (!okE) email.setAttribute('aria-invalid', 'true');
+    pe.textContent = box.dataset.mode === 'signup' ? 'Use at least 8 characters.' : 'Enter your password.';
+    pe.hidden = okP; if (!okP) pw.setAttribute('aria-invalid', 'true'); else pw.removeAttribute('aria-invalid');
+    if (!okE) return email.focus(); if (!okP) return pw.focus();
+    note.textContent = 'Prototype only: on the live site this signs you in through the journal\'s submission system, then takes you to your submissions.';
+    note.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
