@@ -1863,7 +1863,7 @@ html.lenis,html.lenis body{height:auto}
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   let data = [];
-  try { data = await (await fetch('data/search.json')).json(); } catch (e) { count.textContent = 'Search is unavailable right now.'; return; }
+  try { data = await (await fetch('data/search.json?v=20261214b')).json(); } catch (e) { count.textContent = 'Search is unavailable right now.'; return; }
   data.forEach(d => d.hay = norm([d.t, d.au, d.kw, d.is, d.sec, d.y].join(' ')));
   let f = 'all', shown = 30, hits = [];
   const mark = (s, terms) => { let h = esc(s); terms.forEach(t => { if (t.length < 2) return; h = h.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
