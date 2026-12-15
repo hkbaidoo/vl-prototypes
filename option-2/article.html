@@ -1021,6 +1021,8 @@ html.srch-lock{overflow:hidden}
 .ar-thumb{margin:0;display:grid;place-items:center;aspect-ratio:179.8/157.2;border-radius:4px;background:#dcddde;overflow:hidden}
 .ar-thumb img{width:92%;height:92%;object-fit:contain;display:block}
 @media (max-width:900px){.ar-thumb{max-width:320px}}
+.ar-thumb.ar-venn{display:block;position:relative;height:auto;background:#000}
+.ar-venn .pair{left:50%;top:50%;transform:translate(-50%,-50%) scale(.85)}
 .ar-facts dd a{color:#005799;text-decoration:none}
 .ar-facts dd a:hover{text-decoration:underline;text-underline-offset:3px}
 .ar-name{text-decoration-color:var(--red)}
@@ -1776,7 +1778,7 @@ html.lenis,html.lenis body{height:auto}
       <section class="ar-sec" id="references"><h2>${a.abs ? 'References' : 'Read the article'}</h2><p class="ar-note">${a.pdf ? `The full ${a.abs ? 'reference list for this article is' : 'article is'} in the <a href="${L}article/view/${esc(a.pdf)}">PDF</a>.` : `Read it on the <a href="${L}article/view/${esc(id)}">journal site</a>.`}</p></section>
     </article>
     <aside class="ar-rail" aria-label="Article details">
-      ${a.issueImg ? `<figure class="ar-thumb" style="background:#eef0f1"><img src="${esc(a.issueImg)}" alt="Cover of ${esc(a.issueName)}"></figure>` : ''}
+      ${id === '9114' ? `<figure class="ar-thumb venn ar-venn" aria-hidden="true"><div class="pair"><div class="c ai"><span>AI</span></div><div class="c design"><span>Design</span></div><img class="lens" src="assets/venn-intersect.svg" alt=""><span class="trust">Trust</span></div></figure>` : a.img ? `<figure class="ar-thumb" style="background:#eef0f1"><img src="${esc(a.img)}" alt=""></figure>` : ''}
       ${a.pdf ? `<a class="is-btn ar-pdf" href="${L}article/view/${esc(a.pdf)}">${pdfIcon} Download PDF</a>` : ''}
       <details class="ar-cite"><summary><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Cite this article</summary>
         <div class="ar-cite-body">

@@ -1080,6 +1080,7 @@ html.srch-lock{overflow:hidden}
 .is-list{list-style:none;margin:0;padding:0}
 .ir{padding:24px 0;border-bottom:1px solid var(--rule)}
 .ir-link{display:grid;grid-template-columns:120px minmax(0,1fr) 42px;column-gap:24px;align-items:start;color:#121212}
+.ir-link.ir-nothumb{grid-template-columns:minmax(0,1fr) 42px}
 .ir-thumb{position:relative;display:block;width:120px;height:105px;border-radius:4px;overflow:hidden}
 .ir-thumb > img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
 .ir-venn .pair{position:absolute;left:50%;top:50%;width:263.15px;height:159px;transform:translate(-50%,-50%) scale(.42)}
@@ -1113,7 +1114,7 @@ html.srch-lock{overflow:hidden}
 .ir-abs .ir-kw,.ir-kwonly{font:400 13px/20px var(--sans);color:#666}
 .ir-kwonly{margin-top:8px}
 @media (max-width:900px){.is-head,.is-body{grid-template-columns:1fr}.is-rail{position:static}.is-cover img{width:180px}.is-info h1{font-size:32px;line-height:40px}}
-@media (max-width:600px){.ir-link{grid-template-columns:72px minmax(0,1fr);column-gap:16px}.ir-thumb{width:72px;height:64px}.ir-link .arow-go{display:none}.ir-meta,.ir-abs,.ir-kwonly{margin:12px 0 0}.is-pn{grid-template-columns:1fr}.is-pn .is-next{border-left:0;border-top:1px solid var(--rule);text-align:left;align-items:flex-start}.is-actions{flex-wrap:wrap}}
+@media (max-width:600px){.ir-link{grid-template-columns:72px minmax(0,1fr);column-gap:16px}.ir-link.ir-nothumb{grid-template-columns:minmax(0,1fr)}.ir-thumb{width:72px;height:64px}.ir-link .arow-go{display:none}.ir-meta,.ir-abs,.ir-kwonly{margin:12px 0 0}.is-pn{grid-template-columns:1fr}.is-pn .is-next{border-left:0;border-top:1px solid var(--rule);text-align:left;align-items:flex-start}.is-actions{flex-wrap:wrap}}
 
 /* search field + close: rounded squares, same corners as the arrow buttons */
 .srch-field{border-radius:4px}
@@ -1696,11 +1697,12 @@ html.lenis,html.lenis body{height:auto}
   document.title = meta.s + ' — Visible Language';
   const n = is.sections.reduce((a, s) => a + s.list.length, 0);
   const cover = meta.img ? `<img src="${esc(meta.img)}" alt="Cover of ${esc(short)}" loading="eager">` : `<span class="iss-noimg" aria-hidden="true">VL</span>`;
+  const anyImg = is.sections.some(s => s.list.some(a => a.img));
   const art = a => {
     const href = 'article.html?id=' + a.id;
     const doi = a.doi ? `<a class="ir-doi" href="${esc(a.doi.startsWith('http') ? a.doi : 'https://doi.org/' + a.doi)}">${esc(a.doi.replace(/^https?:\/\//, ''))}</a>` : '';
     const abs = a.abs ? `<details class="ir-abs"><summary>Abstract</summary><p>${esc(a.abs)}</p>${a.kw ? `<p class="ir-kw"><span>Keywords</span> ${esc(a.kw)}</p>` : ''}</details>` : (a.kw ? `<p class="ir-kwonly"><span>Keywords</span> ${esc(a.kw)}</p>` : '');
-    return `<li class="ir"><a class="ir-link" href="${href}"><span class="ir-thumb" style="background:#eef0f1">${meta.img ? `<img src="${esc(meta.img)}" alt="">` : ''}</span><span class="ir-main"><span class="ir-eb"><span class="ir-type">${esc(a.sec || '')}</span><span class="ir-oa">Open access</span></span><span class="ir-t">${esc(a.t)}</span><span class="ir-by">${esc(a.au)}</span></span><span class="arow-go" aria-hidden="true"><img class="off" src="assets/row-chevron.svg" alt=""><img class="on" src="assets/row-go-hover.svg" alt=""></span></a>
+    return `<li class="ir"><a class="ir-link${anyImg ? '' : ' ir-nothumb'}" href="${href}">${anyImg ? `<span class="ir-thumb" style="background:#eef0f1">${a.img ? `<img src="${esc(a.img)}" alt="">` : ''}</span>` : ''}<span class="ir-main"><span class="ir-eb"><span class="ir-type">${esc(a.sec || '')}</span><span class="ir-oa">Open access</span></span><span class="ir-t">${esc(a.t)}</span><span class="ir-by">${esc(a.au)}</span></span><span class="arow-go" aria-hidden="true"><img class="off" src="assets/row-chevron.svg" alt=""><img class="on" src="assets/row-go-hover.svg" alt=""></span></a>
       <div class="ir-meta">${a.pg ? `<span>pp ${esc(a.pg.replace('-', '–'))}</span>` : ''}${doi}${a.pdf ? `<a class="ir-pdf" href="${L}article/view/${esc(a.pdf)}">${pdfIcon} PDF</a>` : ''}</div>${abs}</li>`;
   };
   const secs = is.sections.map(s => { s.list.forEach(a => a.sec = a.sec || s.h); return `<section class="is-sec" id="s-${slug(s.h || 'articles')}"><h2>${esc(s.h || 'Articles')}<span>${s.list.length}</span></h2><ul class="is-list">${s.list.map(art).join('')}</ul></section>`; }).join('\n');
